@@ -1,0 +1,9 @@
+# 主岛默认关闭。开启前请备份，此开关影响本实例随后打开的存档。
+generate_origin_island = false
+enabled = true
+structure_mob_spawning = true
+
+[safety]
+# 每 tick 请求 1 至 8 个区块，写入 1 至 4 个区块片段。
+max_chunk_requests_per_tick = 2
+max_placement_chunks_per_tick = 1

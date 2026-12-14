@@ -1,0 +1,22 @@
+{
+  "cds.unavailable": "当前世界的跨维度结构同步不可用，请检查配置与服务端日志。",
+  "cds.pause": "已暂停同步，正在写入的结构会继续处理。",
+  "cds.resume": "已恢复按种子坐标同步结构。",
+  "cds.cancel": "已取消待处理的坐标和结构，已放置的方块会保留。",
+  "crossdimensionstructures.configuration.title": "Cross Dimension Structures 配置",
+  "crossdimensionstructures.configuration.section.crossdimensionstructures.seed.only.common.toml": "主岛与结构生成",
+  "crossdimensionstructures.configuration.section.crossdimensionstructures.seed.only.common.toml.title": "主岛与结构生成",
+  "crossdimensionstructures.configuration.generate_origin_island": "在主世界生成末地主岛",
+  "crossdimensionstructures.configuration.generate_origin_island.tooltip": "在主世界原点建造龙战场地，会改变地形。开启前请备份。对本实例的存档生效，关闭不会移除已开始的主岛。",
+  "crossdimensionstructures.configuration.enabled": "启用跨维度结构",
+  "crossdimensionstructures.configuration.enabled.tooltip": "由当前世界的逻辑服务端控制同步、龙战建造、进度和结构刷怪。",
+  "crossdimensionstructures.configuration.structure_mob_spawning": "下界结构自然补充生物",
+  "crossdimensionstructures.configuration.structure_mob_spawning.tooltip": "按自然刷怪规则补充下界生物。末地城不会补刷潜影贝。",
+  "crossdimensionstructures.configuration.safety": "每刻工作量",
+  "crossdimensionstructures.configuration.safety.button": "调整",
+  "crossdimensionstructures.configuration.safety.tooltip": "限制每刻区块请求和写入数量。",
+  "crossdimensionstructures.configuration.max_chunk_requests_per_tick": "每刻最多请求区块数",
+  "crossdimensionstructures.configuration.max_chunk_requests_per_tick.tooltip": "默认值为 2，范围为 1 至 8。",
+  "crossdimensionstructures.configuration.max_placement_chunks_per_tick": "每刻最多写入区块数",
+  "crossdimensionstructures.configuration.max_placement_chunks_per_tick.tooltip": "默认值为 1，范围为 1 至 4。"
+}

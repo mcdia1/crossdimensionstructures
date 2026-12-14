@@ -1,0 +1,79 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+version = mod_version
+group = 'dev.crossdimensionstructures'
+base.archivesName = 'crossdimensionstructures-seed-only'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    mods {
+        crossdimensionstructures { sourceSet sourceSets.main }
+    }
+}
+repositories { mavenCentral() }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    inputs.properties(modVersion: mod_version, neoVersion: neo_version)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: mod_version, neoVersion: neo_version)
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test { useJUnitPlatform() }
+
+// Use mapped classes for NBT and class-file checks only. No game bootstrap or run tasks.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+test {
+    def vanilla = layout.buildDirectory.file("moddev/artifacts/neoforge-${neo_version}-client-extra-aka-minecraft-resources.jar")
+    inputs.file(vanilla)
+    systemProperty 'cds.resources', vanilla.get().asFile.absolutePath
+}
+
+tasks.register('verifyProductionJar') {
+    dependsOn jar
+    def archive = tasks.named('jar').flatMap { it.archiveFile }
+    inputs.file(archive)
+    doLast {
+        new java.util.zip.ZipFile(archive.get().asFile).withCloseable { zip ->
+            ['META-INF/neoforge.mods.toml', 'META-INF/accesstransformer.cfg', 'crossdimensionstructures.mixins.json',
+             'dev/crossdimensionstructures/CrossDimensionStructures.class',
+             'dev/crossdimensionstructures/mixin/BridgeMixin.class',
+             'dev/crossdimensionstructures/mixin/FortressMixin.class',
+             'dev/crossdimensionstructures/mixin/CrystalMixin.class',
+             'dev/crossdimensionstructures/mixin/GatewayAccess.class',
+             'dev/crossdimensionstructures/mixin/GatewayMixin.class',
+             'dev/crossdimensionstructures/OriginIsland.class',
+             'dev/crossdimensionstructures/IslandState.class',
+             'dev/crossdimensionstructures/IslandFight.class',
+             'dev/crossdimensionstructures/DragonRewards.class',
+             'dev/crossdimensionstructures/SeedMirror.class',
+             'dev/crossdimensionstructures/MirrorTask.class',
+             'dev/crossdimensionstructures/StructureSpawns.class',
+             'dev/crossdimensionstructures/CdsConfigScreen.class',
+             'dev/crossdimensionstructures/StructureContainers.class',
+             'dev/crossdimensionstructures/mixin/ShulkerMixin.class',
+             'assets/crossdimensionstructures/lang/zh_cn.json',
+             'assets/crossdimensionstructures/lang/en_us.json'].each { path ->
+                if (!zip.getEntry(path)) throw new GradleException("Missing ${path}")
+            }
+            zip.entries().each { entry ->
+                if (entry.name ==~ /.*\/(Planner|Batch|GenerationChat|.*Adapter)(\$.*)?\.class/)
+                    throw new GradleException("Unexpected random placement path ${entry.name}")
+                if (entry.name.startsWith('data/minecraft/') || entry.name.startsWith('net/minecraft/') ||
+                    entry.name.endsWith('.nbt') || entry.name.endsWith('.java'))
+                    throw new GradleException("Unexpected production entry ${entry.name}")
+            }
+        }
+    }
+}
+check.dependsOn verifyProductionJar

@@ -1,0 +1,22 @@
+{
+  "cds.unavailable": "CDS is unavailable in this world. Check the config and server log.",
+  "cds.pause": "Sync paused. The current placement can finish.",
+  "cds.resume": "Seed-based sync resumed.",
+  "cds.cancel": "Pending scans and placements cancelled. Existing blocks remain.",
+  "crossdimensionstructures.configuration.title": "Cross Dimension Structures settings",
+  "crossdimensionstructures.configuration.section.crossdimensionstructures.seed.only.common.toml": "Island and structures",
+  "crossdimensionstructures.configuration.section.crossdimensionstructures.seed.only.common.toml.title": "Island and structures",
+  "crossdimensionstructures.configuration.generate_origin_island": "Generate the main End island in the Overworld",
+  "crossdimensionstructures.configuration.generate_origin_island.tooltip": "Build an arena at the Overworld origin. Back up saves first. Applies across local saves. Turning this off preserves started islands.",
+  "crossdimensionstructures.configuration.enabled": "Enable cross-dimension structures",
+  "crossdimensionstructures.configuration.enabled.tooltip": "Controls mirroring, arena construction, advancements and structure spawning on the logical server.",
+  "crossdimensionstructures.configuration.structure_mob_spawning": "Natural spawns in Nether structures",
+  "crossdimensionstructures.configuration.structure_mob_spawning.tooltip": "Use natural spawning in copied Nether structures. End cities never restock shulkers.",
+  "crossdimensionstructures.configuration.safety": "Work per tick",
+  "crossdimensionstructures.configuration.safety.button": "Adjust",
+  "crossdimensionstructures.configuration.safety.tooltip": "Limit chunk requests and placements per tick.",
+  "crossdimensionstructures.configuration.max_chunk_requests_per_tick": "Maximum chunk requests per tick",
+  "crossdimensionstructures.configuration.max_chunk_requests_per_tick.tooltip": "Defaults to 2. Range 1 to 8.",
+  "crossdimensionstructures.configuration.max_placement_chunks_per_tick": "Maximum chunk placements per tick",
+  "crossdimensionstructures.configuration.max_placement_chunks_per_tick.tooltip": "Defaults to 1. Range 1 to 4."
+}

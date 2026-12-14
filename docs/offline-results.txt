@@ -1,0 +1,67 @@
+Cross Dimension Structures – Seed Only 1.4.0
+Minecraft 1.21.1 / NeoForge 21.1.268 / OpenJDK 21.0.13 / Gradle 9.2.1 / ModDevGradle 2.0.150
+./gradlew --offline clean build --no-build-cache
+Exit code 0
+BUILD SUCCESSFUL
+8 actionable tasks, 8 executed
+JUnit  45 passed, 0 failed, 0 errors, 0 skipped
+verifyProductionJar  PASS
+Metadata, 6 Mixin classes, resources, compiled class identity and sample configuration  PASS
+No Minecraft client, server or GameTest launched. World and GUI behavior unverified.
+build/libs/crossdimensionstructures-seed-only-1.4.0.jar
+SHA-256  8a158787204322b06555e278ac56913bdd07b579677f9909cf2ac9a778a2d0ab
+
+dev.crossdimensionstructures.DiscoveryTest  5
+  PASS  onlyCompletedComponentsAndOncePerPlayer()
+  PASS  commonSettingsUseNativeClientScreen()
+  PASS  onlyVanillaLocationAdvancements()
+  PASS  bothLanguagesCoverSettingsAndOnlyManualFeedback()
+  PASS  awardUsesRegisteredAdvancementWithoutGenerationOrCoordinateChat()
+
+dev.crossdimensionstructures.IslandTest  10
+  PASS  repeatedRitualRestoresSpikesAndDoesNotResetEgg()
+  PASS  dynamicHeightAndSingleArena()
+  PASS  gatewayAndCrystalMixinsMatchPatchedClasses()
+  PASS  altarAndRewardUseRealBlockEntitiesAndVanillaItems()
+  PASS  seedProbeUsesSourceWorldgenAndNeverLoadsSourceChunks()
+  PASS  noDuplicateKillOrEarlyOpen()
+  PASS  upgradeFromSeedOnlyV4PreservesArenaAndProtectsV5EggFlag()
+  PASS  independentDragonAndNativeFeatures()
+  PASS  legacyArenaMigratesAndMalformedRitualFailsClosed()
+  PASS  abortPreservesRewardsAndRequiresFourDistinctCrystals()
+
+dev.crossdimensionstructures.SeedOnlyTest  15
+  PASS  onlyVanillaSourcesInCorrectDimensions()
+  PASS  migrationDropsOldDrawsKeepsMirrorsAndProgress()
+  PASS  interruptedWriteNeverReplaysEvenWithSavedQueue()
+  PASS  separateSavesNeverShareMirrorsOrQueue()
+  PASS  olderSavesRetainHistoryButNeverResumeRandomBatches()
+  PASS  verticalWritesFitFlatTerrainAndAvoidTheBedrockFloor()
+  PASS  corruptStartOrWrongSchemaDoesNotBecomeAnArbitraryPlacement()
+  PASS  unstartedPlanCanResumeAtTheExactSamePosition()
+  PASS  noRollNoRegionAndNoManualPlacementEntry()
+  PASS  noHitOnlyScansAnExactCoordinate()
+  PASS  noFixedQueueLimitAndBudgetsOnlyThrottleWork()
+  PASS  noDistanceOrOtherStructureRejection()
+  PASS  ownTicketsOnlySuppressTheirExactFootprint()
+  PASS  signedChunkCoordinatesAreNotScaled()
+  PASS  probeOnlyQueuesFromVanillaStarts()
+
+dev.crossdimensionstructures.SpawnAreaTest  3
+  PASS  savedHeightMappingIsSpecificToEachSite()
+  PASS  endCityNeverRestocksEvenWhenItOverlaps()
+  PASS  localToCompletedPiecesAndBrickFloors()
+
+dev.crossdimensionstructures.VanillaTest  12
+  PASS  allBastionAndPortalTemplateTablesArePreserved()
+  PASS  containerCommitFollowsEveryOverlappingPiece()
+  PASS  endcity()
+  PASS  naturalSpawnerAndShulkerHookMatchThisVersion()
+  PASS  fossil()
+  PASS  portal()
+  PASS  bastion()
+  PASS  sourceSetsCoverAllFiveKindsAndExcludeOverworldVariants()
+  PASS  fortress()
+  PASS  placementInterfaceAndSinglePath()
+  PASS  shipBrewingAndEnderChestKeepTemplateData()
+  PASS  cityChestsHaveSupportInTemplate()
