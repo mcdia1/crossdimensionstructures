@@ -1,0 +1,2 @@
+8a158787204322b06555e278ac56913bdd07b579677f9909cf2ac9a778a2d0ab  crossdimensionstructures-seed-only-1.4.0.jar
+898bce0f63167792b311f2207d81691f4897e733a727f5c798242c43feb613f3  CrossDimensionStructures-SeedOnly-1.4.0-source.zip
